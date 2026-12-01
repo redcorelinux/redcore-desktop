@@ -44,7 +44,7 @@ RDEPEND="
 	qt6? ( gui-apps/qt6ct )
 	screenshot? ( media-gfx/flameshot )
 	sddm? ( gui-apps/sddm )
-	terminal? ( x11-terms/alacritty )
+	terminal? ( gui-terms/alacritty )
 	wallpaper? (
 		X? ( media-gfx/feh )
 		wayland? ( gui-apps/swaybg )
