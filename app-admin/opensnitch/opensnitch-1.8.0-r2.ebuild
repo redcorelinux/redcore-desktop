@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..14} )
-inherit distutils-r1 go-module linux-info systemd xdg-utils
+inherit distutils-r1 go-module linux-info qmake-utils systemd xdg-utils
 
 DESCRIPTION="Desktop application firewall"
 HOMEPAGE="https://github.com/evilsocket/opensnitch"
@@ -93,7 +93,7 @@ src_compile() {
 	emake protocol || die
 
 	pushd ui || die
-	pyside6-rcc -o opensnitch/{resources_rc.py,/res/resources.qrc} || die
+	"$(qt6_get_libexecdir)/rcc" -g python -o opensnitch/resources_rc.py opensnitch/res/resources.qrc || die
 	# workaround for namespace conflict
 	# see https://github.com/evilsocket/opensnitch/issues/496
 	# and https://github.com/evilsocket/opensnitch/pull/442
