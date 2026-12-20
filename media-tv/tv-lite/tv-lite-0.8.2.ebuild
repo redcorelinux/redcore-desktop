@@ -20,7 +20,10 @@ DEPEND="
 	"
 RDEPEND="${DEPEND}
 	dev-db/sqlite
-	media-libs/libvlc:3=
+	|| (
+		media-video/vlc
+		media-libs/libvlc:3=
+	)
 	net-misc/curl
 	net-misc/yt-dlp
 	sys-apps/util-linux
@@ -30,8 +33,6 @@ RDEPEND="${DEPEND}
 BDEPEND="${DEPEND}"
 
 S="${WORKDIR}/${P}/src"
-
-PATCHES=( "${FILESDIR}"/"${P}-use-libvlc3-compat.patch" )
 
 src_configure() {
 	local mycmakeargs=(
