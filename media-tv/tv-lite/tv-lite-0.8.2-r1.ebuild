@@ -33,7 +33,10 @@ BDEPEND="${DEPEND}"
 
 S="${WORKDIR}/${P}/src"
 
-PATCHES=( "${FILESDIR}"/tv-lite_force_vlc_ver.patch )
+PATCHES=(
+	"${FILESDIR}/tv-lite_force_vlc_ver.patch"
+	"${FILESDIR}/tv-lite_force_vlc_ver_fix.patch"
+)
 
 src_configure() {
 	local mycmakeargs=(

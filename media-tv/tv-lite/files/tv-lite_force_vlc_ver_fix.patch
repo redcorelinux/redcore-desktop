@@ -1,0 +1,35 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ee922893522c579151d8e976797d2b2961e94bf2..90bfa815eb5f64c19afb0dbd292fd5691e87d87a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -71,9 +71,15 @@ set(FORCE_VLC_VERSION "" CACHE STRING "Force a specific VLC major version (3 or
+ set(OLD_PKG_CONFIG_PATH $ENV{PKG_CONFIG_PATH})
+ #set(ENV{PKG_CONFIG_PATH} "/home/cristian/.local/lib/pkgconfig")
+ if(FORCE_VLC_VERSION STREQUAL "3")
+-   pkg_check_modules(LIBVLC REQUIRED "libvlc>=3.0" "libvlc<4.0")
++   pkg_check_modules(LIBVLC REQUIRED "libvlc>=3.0")
++   if(NOT LIBVLC_VERSION MATCHES "^3\\.")
++      message(FATAL_ERROR "Requested VLC 3, but found libvlc ${LIBVLC_VERSION}")
++   endif()
+ elseif(FORCE_VLC_VERSION STREQUAL "4")
+    pkg_check_modules(LIBVLC REQUIRED "libvlc>=4.0")
++   if(NOT LIBVLC_VERSION MATCHES "^4\\.")
++      message(FATAL_ERROR "Requested VLC 4, but found libvlc ${LIBVLC_VERSION}")
++   endif()
+ else()
+    pkg_check_modules(LIBVLC REQUIRED libvlc)
+ endif()
+@@ -96,7 +102,7 @@ foreach(FLAG ${LIBVLC_LDFLAGS})
+    endif()
+ endforeach()
+ 
+-include_directories("${LIBVLC_INCLUDEDIR}")
++include_directories(${LIBVLC_INCLUDE_DIRS})
+ 
+ set(ENV{PKG_CONFIG_PATH} ${OLD_PKG_CONFIG_PATH})
+ 
+@@ -297,3 +303,4 @@ install(FILES ${APPSTREAM_METADATA}
+     PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+ )
+ #}}}}
++
