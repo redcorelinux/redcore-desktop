@@ -35,7 +35,7 @@ lxqt-base/lxqt-meta 2.5.0-r100: Meta ebuild for LXQt, the Lightweight Desktop En
 lxqt-base/lxqt-session 2.5.0-r99: LXQt Session Manager
 media-libs/portsmf 239-r1: The Tenacity fork of PortSMF, a Standard MIDI File library
 media-tv/sopcast 3.2.6-r5: SopCast free P2P Internet TV binary
-media-tv/tv-lite 0.8.2: IPTV viewer with Sopcast and Acestream handling capabilities.
+media-tv/tv-lite 0.8.2-r1: IPTV viewer with Sopcast and Acestream handling capabilities.
 net-dialup/rp-pppoe 4.0-r5: A user-mode PPPoE client and server suite for Linux
 net-irc/imirc 0.2.0: Lightweight desktop IRC client built with Dear ImGui, GLFW, and Boost.Asio
 net-misc/warpinator 2.0.3: Share files across the LAN

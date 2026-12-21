@@ -1,0 +1,27 @@
+diff '--color=auto' -Nur a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-10-12 14:19:42.000000000 +0100
++++ b/CMakeLists.txt	2026-12-21 17:52:44.076740902 +0000
+@@ -66,9 +66,17 @@
+ pkg_check_modules(GTK REQUIRED ${GTKVER})
+ add_definitions(${GTK_CFLAGS})
+ 
++set(FORCE_VLC_VERSION "" CACHE STRING "Force a specific VLC major version (3 or 4)")
++
+ set(OLD_PKG_CONFIG_PATH $ENV{PKG_CONFIG_PATH})
+ #set(ENV{PKG_CONFIG_PATH} "/home/cristian/.local/lib/pkgconfig")
+-pkg_check_modules(LIBVLC REQUIRED libvlc)
++if(FORCE_VLC_VERSION STREQUAL "3")
++   pkg_check_modules(LIBVLC REQUIRED "libvlc>=3.0" "libvlc<4.0")
++elseif(FORCE_VLC_VERSION STREQUAL "4")
++   pkg_check_modules(LIBVLC REQUIRED "libvlc>=4.0")
++else()
++   pkg_check_modules(LIBVLC REQUIRED libvlc)
++endif()
+ message(STATUS "Found libvlc: ${LIBVLC_VERSION}")
+ 
+ string(REGEX MATCH "^([0-9]+)" VLC_MAJOR_VERSION "${LIBVLC_VERSION}")
+@@ -289,4 +297,3 @@
+     PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+ )
+ #}}}}
+-

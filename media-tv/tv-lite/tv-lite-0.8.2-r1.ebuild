@@ -13,17 +13,16 @@ LICENSE="GPLv2"
 SLOT="0"
 KEYWORDS="~amd64"
 
-IUSE="sopcast"
+IUSE="sopcast +vlc vlc4"
+REQUIRED_USE="^^ ( vlc vlc4 )"
 
 DEPEND="
 	dev-libs/rapidjson
 	"
 RDEPEND="${DEPEND}
 	dev-db/sqlite
-	|| (
-		media-video/vlc
-		media-libs/libvlc:3=
-	)
+	vlc? ( =media-video/vlc-3*:= )
+	vlc4? ( =media-video/vlc-4*:= )
 	net-misc/curl
 	net-misc/yt-dlp
 	sys-apps/util-linux
@@ -34,9 +33,12 @@ BDEPEND="${DEPEND}"
 
 S="${WORKDIR}/${P}/src"
 
+PATCHES=( "${FILESDIR}"/tv-lite_force_vlc_ver.patch )
+
 src_configure() {
 	local mycmakeargs=(
 		-DWX_CONFIG=wx-config
+		-DFORCE_VLC_VERSION=$(usex vlc 3 4)
 	)
 	cmake_src_configure
 }
