@@ -9,6 +9,6 @@ LICENSE=GPL-2
 RDEPEND=app-arch/lz4 app-arch/xz-utils dev-build/autoconf dev-build/make sys-devel/bc
 RESTRICT=strip mirror
 SLOT=7.3
-SRC_URI=https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.xz
+SRC_URI=https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz
 _eclasses_=redcore-kernel	44154bb767cf6d6ecba8e59c24e9225c
 _md5_=4aebe31745aad8ae38bffee7914ad292
