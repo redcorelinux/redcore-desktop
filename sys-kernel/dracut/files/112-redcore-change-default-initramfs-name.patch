@@ -1,0 +1,12 @@
+diff '--color=auto' -Nur a/dracut.sh b/dracut.sh
+--- a/dracut.sh	2026-08-02 18:23:14.000000000 +0100
++++ b/dracut.sh	2026-12-24 05:35:50.510978359 +0000
+@@ -1271,7 +1271,7 @@
+         outfile="${dracutsysrootdir-}$efidir/Linux/linux-$kernel${MACHINE_ID:+-${MACHINE_ID}}${BUILD_ID:+-${BUILD_ID}}.efi"
+     else
+         if ! [[ $initrdname ]]; then
+-            initrdname="initramfs-${kernel}.img"
++            initrdname="initrd-${kernel}"
+         fi
+         if [[ -d "${dracutsysrootdir-}"/efi/loader/entries || -L "${dracutsysrootdir-}"/efi/loader/entries ]] \
+             && [[ $MACHINE_ID ]] \
