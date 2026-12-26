@@ -5,7 +5,7 @@ EAPI=7
 
 MY_PN="${PN/-qt/}"
 
-PYTHON_COMPAT=( python3_{11..13} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit python-single-r1 git-r3
 
