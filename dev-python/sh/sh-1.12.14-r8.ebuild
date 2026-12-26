@@ -3,7 +3,7 @@
 
 EAPI=8
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python{2_7,3_10,3_11,3_12} )
+PYTHON_COMPAT=( python{2_7,3_12,3_13,3_14} )
 
 inherit distutils-r1
 
